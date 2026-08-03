@@ -54,3 +54,39 @@ window.addEventListener('load', function () {
     }
   }, { passive: true });
 })();
+
+// ==========================================================================
+// Barra de progreso de scroll horizontal para tablas comparativas.
+// Se ve siempre (a diferencia de la barra nativa, que iOS oculta), y
+// se rellena de color según lo que el usuario ha deslizado la tabla.
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', function () {
+  var contenedores = document.querySelectorAll('.table-responsive');
+
+  contenedores.forEach(function (contenedor) {
+    // Solo hace falta la barra si de verdad hay contenido oculto que deslizar
+    if (contenedor.scrollWidth <= contenedor.clientWidth + 5) return;
+
+    var pista = document.createElement('div');
+    pista.className = 'scroll-progress-track';
+    var relleno = document.createElement('div');
+    relleno.className = 'scroll-progress-fill';
+    pista.appendChild(relleno);
+    contenedor.insertAdjacentElement('afterend', pista);
+
+    function actualizarBarra() {
+      var maximo = contenedor.scrollWidth - contenedor.clientWidth;
+      var progreso = maximo > 0 ? (contenedor.scrollLeft / maximo) * 100 : 100;
+      relleno.style.width = progreso + '%';
+    }
+
+    contenedor.addEventListener('scroll', actualizarBarra, { passive: true });
+    actualizarBarra();
+
+    // Si la ventana cambia de tamaño (ej. rotar el móvil), recalcular si sigue haciendo falta
+    window.addEventListener('resize', function () {
+      pista.style.display = contenedor.scrollWidth > contenedor.clientWidth + 5 ? 'block' : 'none';
+      actualizarBarra();
+    });
+  });
+});

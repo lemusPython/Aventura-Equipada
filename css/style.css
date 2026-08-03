@@ -190,6 +190,30 @@ body {
   }
 }
 
+/* Barra de progreso de scroll horizontal (solo visible cuando la tabla se puede deslizar) */
+.scroll-progress-track {
+  display: none;
+  height: 6px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  margin: 8px 2px 0;
+  overflow: hidden;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary-color, #4f46e5);
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+@media (max-width: 767.98px) {
+  .scroll-progress-track {
+    display: block;
+  }
+}
+
 .table-comparative th {
   background-color: var(--dark-slate);
   color: white;
